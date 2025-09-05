@@ -1,6 +1,6 @@
 class Pregao {
     int? idPregao;
-    int descricao;
+    String descricao;
     int numero;
     int ano;
     String uorg;
