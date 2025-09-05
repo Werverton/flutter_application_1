@@ -1,9 +1,8 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:file_picker/file_picker.dart';
-import 'package:csv/csv.dart';
+import 'package:flutter_application_1/screens/fornecedor/fornecedor_list_screen.dart';
+import 'package:flutter_application_1/screens/item/item_list_screen.dart';
+import 'package:flutter_application_1/screens/produto/produto_list_screen.dart';
+import 'package:flutter_application_1/screens/marca/marca_list_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,7 +15,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Gestão de Compras',
       theme: ThemeData(
         // This is the theme of your application.
         //
@@ -34,8 +33,9 @@ class MyApp extends StatelessWidget {
         // This works for code too, not just values: Most code changes can be
         // tested with just a hot reload.
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        useMaterial3: true,
       ),
-      home: const MyHomePage(title: 'Importar Arquivo CSV/JSON'),
+      home: const MyHomePage(title: 'Gestão de Compras'),
     );
   }
 }
@@ -92,56 +92,65 @@ class _MyHomePageState extends State<MyHomePage> {
           // horizontal).          
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            const Text(
-              'Pressione o botão para importar um arquivo CSV ou JSON:',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 16),
+            ElevatedButton.icon(
+              icon: const Icon(Icons.business),
+              label: const Text('Gerenciar Fornecedores'),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const FornecedorListScreen()),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                textStyle: const TextStyle(fontSize: 18)
+              ),
             ),
             const SizedBox(height: 20),
             ElevatedButton.icon(
-              icon: const Icon(Icons.file_upload),
-              label: const Text('Importar Arquivo'),
-              onPressed: _importFile,
+              icon: const Icon(Icons.inventory_2),
+              label: const Text('Gerenciar Produtos'),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const ProdutoListScreen()),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                textStyle: const TextStyle(fontSize: 18)),
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton.icon(
+              icon: const Icon(Icons.label),
+              label: const Text('Gerenciar Marcas'),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const MarcaListScreen()),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                textStyle: const TextStyle(fontSize: 18)),
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton.icon(
+              icon: const Icon(Icons.list),
+              label: const Text('Gerenciar Itens'),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const ItemListScreen()),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                textStyle: const TextStyle(fontSize: 18)),
             )
           ],
         ),
       ),
     );
-  }
-
-  void _importFile() async {
-    FilePickerResult? result = await FilePicker.platform.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: ['csv', 'json'],
-    );
-
-    if (result != null) {
-      PlatformFile file = result.files.first;
-      final filePath = file.path;
-      if (filePath == null) return;
-
-      final content = await File(filePath).readAsString();
-
-      if (file.extension == 'csv') {
-        _processCsv(content);
-      } else if (file.extension == 'json') {
-        _processJson(content);
-      }
-    } else {
-      // O usuário cancelou a seleção do arquivo
-    }
-  }
-
-  void _processCsv(String content) {
-    final List<List<dynamic>> rowsAsListOfValues =
-        const CsvToListConverter().convert(content);
-    print('CSV Data: $rowsAsListOfValues');
-    // Aqui você pode processar os dados do CSV como precisar
-  }
-
-  void _processJson(String content) {
-    final data = jsonDecode(content);
-    print('JSON Data: $data');
-    // Aqui você pode processar os dados do JSON como precisar
   }
 }

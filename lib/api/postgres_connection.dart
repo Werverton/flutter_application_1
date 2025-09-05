@@ -1,5 +1,5 @@
 // lib/api/postgres_connection.dart
-import 'package:postgres/postgres.dart';
+/*import 'package:postgres/postgres.dart';
 
 class PostgresConnection {
   static final PostgresConnection _instance = PostgresConnection._internal();
@@ -35,3 +35,4 @@ class PostgresConnection {
     print("Conexão com PostgreSQL fechada.");
   }
 }
+*/
