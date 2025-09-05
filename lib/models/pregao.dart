@@ -1,16 +1,16 @@
 class Pregao {
     int? idPregao;
-    int? descricao;
-    int? numero;
-    int? ano;
-    String? uorg;
+    int descricao;
+    int numero;
+    int ano;
+    String uorg;
 
     Pregao({
         this.idPregao,
-        this.descricao,
-        this.numero,
-        this.ano,
-        this.uorg,
+        required this.descricao,
+        required this.numero,
+        required this.ano,
+        required this.uorg,
     });
 
   /// Converte um objeto Pregao em um Map.

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/api/item_service.dart';
+import 'package:flutter_application_1/services/impl/item_service.dart';
 import 'package:flutter_application_1/models/item.dart';
 
 class ItemFormScreen extends StatefulWidget{
@@ -28,6 +28,7 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
     }
   }
 
+  @override
   void dispose() {
     _idPregaoController.dispose();
     _idProdutoController.dispose();

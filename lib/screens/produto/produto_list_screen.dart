@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../models/produto.dart';
-import '../../api/produto_service.dart';
+import '../../services/impl/produto_service.dart';
 import 'produto_form_screen.dart';
 
 class ProdutoListScreen extends StatefulWidget {
@@ -77,7 +77,7 @@ class _ProdutoListScreenState extends State<ProdutoListScreen> {
                 final produto = produtos[index];
                 return ListTile(
                   title: Text(produto.descricao),
-                  subtitle: Text('ID da Marca: ${produto.id_marca}'),
+                  subtitle: Text('ID da Marca: ${produto.idMarca}'),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -87,7 +87,7 @@ class _ProdutoListScreenState extends State<ProdutoListScreen> {
                       ),
                       IconButton(
                         icon: const Icon(Icons.delete, color: Colors.red),
-                        onPressed: () => _deleteProduto(produto.id_produto!),
+                        onPressed: () => _deleteProduto(produto.idProduto!),
                       ),
                     ],
                   ),

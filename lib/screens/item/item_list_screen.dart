@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../models/item.dart';
-import '../../api/item_service.dart';
+import '../../services/impl/item_service.dart';
 import 'item_form_screen.dart';
 
 class ItemListScreen extends StatefulWidget {
@@ -33,6 +33,7 @@ class _ItemListScreenState extends State<ItemListScreen> {
   void _deleteItem(int id) async {
     try {
       await _itemService.delete(id);
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Item excluído com sucesso!'), backgroundColor: Colors.green),
       );

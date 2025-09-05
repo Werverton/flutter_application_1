@@ -3,13 +3,13 @@ class Fornecedor {
   // novo ainda não terá um ID antes de ser salvo no banco.
   final int? idFornecedor;
   final String cnpj;
-  final String nome_social;
+  final String nomeSocial;
 
   // Construtor da classe
   Fornecedor({
     this.idFornecedor,
     required this.cnpj,
-    required this.nome_social,
+    required this.nomeSocial,
   });
 
   /// Converte um objeto Fornecedor em um Map.
@@ -18,7 +18,7 @@ class Fornecedor {
     return {
       'id_fornecedor': idFornecedor,
       'cnpj': cnpj,
-      'nome_social': nome_social,
+      'nome_social': nomeSocial,
     };
   }
 
@@ -28,7 +28,7 @@ class Fornecedor {
     return Fornecedor(
       idFornecedor: map['id_fornecedor'],
       cnpj: map['cnpj'],
-      nome_social: map['nome_social'],
+      nomeSocial: map['nome_social'],
     );
   }
 }

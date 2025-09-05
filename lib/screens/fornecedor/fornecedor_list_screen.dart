@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../models/fornecedor.dart';
 import 'fornecedor_form_screen.dart';
-import '../../api/fornecedor_service.dart';
+import '../../services/impl/fornecedor_service.dart';
 
 class FornecedorListScreen extends StatefulWidget {
   const FornecedorListScreen({super.key});
@@ -33,6 +33,7 @@ class _FornecedorListScreenState extends State<FornecedorListScreen> {
   void _deleteFornecedor(int id) async {
     try {
       await _fornecedorService.delete(id);
+      if (!mounted) return; // Verifica se o widget ainda está na árvore.
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Fornecedor excluído com sucesso!'), backgroundColor: Colors.green),
       );
@@ -71,7 +72,7 @@ class _FornecedorListScreenState extends State<FornecedorListScreen> {
               itemBuilder: (context, index) {
                 final fornecedor = fornecedores[index];
                 return ListTile(
-                  title: Text(fornecedor.nome_social),
+                  title: Text(fornecedor.nomeSocial),
                   subtitle: Text(fornecedor.cnpj),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -117,7 +118,7 @@ class _FornecedorListScreenState extends State<FornecedorListScreen> {
       builder: (BuildContext context) {
         return AlertDialog(
           title: const Text('Confirmar Exclusão'),
-          content: Text('Tem certeza que deseja excluir "${fornecedor.nome_social}"?'),
+          content: Text('Tem certeza que deseja excluir "${fornecedor.nomeSocial}"?'),
           actions: <Widget>[
             TextButton(
               child: const Text('Cancelar'),

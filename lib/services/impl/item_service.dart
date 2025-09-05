@@ -1,8 +1,9 @@
 import 'package:flutter_application_1/models/item.dart';
+import 'package:flutter_application_1/services/crud_service.dart' show CrudService;
 
 /// Um serviço singleton para gerenciar os dados de itens em memória.
 /// Simula um banco de dados para fins de desenvolvimento.
-class ItemService {
+class ItemService implements CrudService<Item> {
   // Instância singleton
   static final ItemService _instance = ItemService._internal();
 
@@ -18,7 +19,8 @@ class ItemService {
   final List<Item> _items = [];
   int _nextId = 1;
 
-  /// Retorna uma cópia da lista de todos os fornecedores.
+  /// Retorna uma cópia da lista de todos os itens.
+  @override
   Future<List<Item>> getAll() async {
     // Simula uma pequena latência de rede
     await Future.delayed(const Duration(milliseconds: 300));
@@ -27,6 +29,7 @@ class ItemService {
   }
 
   /// Adiciona um novo item ou atualiza um existente.
+  @override
   Future<void> save(Item item) async {
     await Future.delayed(const Duration(milliseconds: 200));
     if (item.idItem == null) {
@@ -46,7 +49,8 @@ class ItemService {
     }
   }
 
-  /// Deleta um fornecedor pelo ID.
+  /// Deleta um item pelo ID.
+  @override
   Future<void> delete(int id) async {
     await Future.delayed(const Duration(milliseconds: 200));
     _items.removeWhere((f) => f.idItem == id);

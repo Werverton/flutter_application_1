@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../models/marca.dart';
-import '../../api/marca_service.dart';
+import '../../services/impl/marca_service.dart';
 import 'marca_form_screen.dart';
 
 class MarcaListScreen extends StatefulWidget {
@@ -60,8 +60,8 @@ class _MarcaListScreenState extends State<MarcaListScreen> {
             itemBuilder: (context, index) {
               final marca = marcas[index];
               return ListTile(
-                title: Text('Marca ID: ${marca.id_marca}'),
-                subtitle: Text('Fornecedor ID: ${marca.id_fornecedor}'),
+                title: Text('Marca ID: ${marca.idMarca}'),
+                subtitle: Text('Fornecedor ID: ${marca.idFornecedor}'),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -71,7 +71,7 @@ class _MarcaListScreenState extends State<MarcaListScreen> {
                     ),
                     IconButton(
                       icon: const Icon(Icons.delete, color: Colors.red),
-                      onPressed: () => _deleteMarca(marca.id_marca!),
+                      onPressed: () => _deleteMarca(marca.idMarca!),
                     ),
                   ],
                 ),

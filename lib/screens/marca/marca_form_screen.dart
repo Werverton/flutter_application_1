@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../models/marca.dart';
-import '../../api/marca_service.dart';
+import '../../services/impl/marca_service.dart';
 
 class MarcaFormScreen extends StatefulWidget {
   final Marca? marca;
@@ -23,7 +23,7 @@ class _MarcaFormScreenState extends State<MarcaFormScreen> {
   void initState() {
     super.initState();
     if (_isEditing) {
-      _idFornecedorController.text = widget.marca!.id_fornecedor.toString();
+      _idFornecedorController.text = widget.marca!.idFornecedor.toString();
     }
   }
 
@@ -31,8 +31,8 @@ class _MarcaFormScreenState extends State<MarcaFormScreen> {
     if (_formKey.currentState!.validate()) {
       setState(() => _isLoading = true);
       final marca = Marca(
-        id_marca: widget.marca?.id_marca,
-        id_fornecedor: int.parse(_idFornecedorController.text),
+        idMarca: widget.marca?.idMarca,
+        idFornecedor: int.parse(_idFornecedorController.text),
       );
       await _marcaService.save(marca);
       if (mounted) {

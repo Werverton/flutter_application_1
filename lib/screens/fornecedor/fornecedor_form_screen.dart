@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../models/fornecedor.dart';
-import '../../api/fornecedor_service.dart';
+import '../../services/impl/fornecedor_service.dart';
 
 class FornecedorFormScreen extends StatefulWidget {
   final Fornecedor? fornecedor;
@@ -25,7 +25,7 @@ class _FornecedorFormScreenState extends State<FornecedorFormScreen> {
     super.initState();
     if (_isEditing) {
       _cnpjController.text = widget.fornecedor!.cnpj;
-      _nomeSocialController.text = widget.fornecedor!.nome_social;
+      _nomeSocialController.text = widget.fornecedor!.nomeSocial;
     }
   }
 
@@ -44,7 +44,7 @@ class _FornecedorFormScreenState extends State<FornecedorFormScreen> {
       final fornecedor = Fornecedor(
         idFornecedor: widget.fornecedor?.idFornecedor,
         cnpj: _cnpjController.text,
-        nome_social: _nomeSocialController.text,
+        nomeSocial: _nomeSocialController.text,
       );
 
       try {

@@ -1,16 +1,16 @@
 class Proposta {
     int? idProposta;
-    int? idItem;
-    double? valor;
-    int? id_fornecedor;
-    
-
-
+    int idItem;
+    double valor;
+    int idFornecedor;
+    DateTime dataSubmissao = DateTime.now();
 
     Proposta({
         this.idProposta,
-        this.idItem,
-        this.valor,
+        required this.idItem,
+        required this.valor,
+        required this.idFornecedor,
+        required this.dataSubmissao,
     });
 
   /// Converte um objeto Proposta em um Map.
@@ -19,6 +19,8 @@ class Proposta {
       'idProposta': idProposta,
       'idItem': idItem,
       'valor': valor,
+      'idFornecedor': idFornecedor,
+      'dataSubmissao': dataSubmissao,
     };
   }
 
@@ -28,6 +30,8 @@ class Proposta {
       idProposta: map['idProposta'],
       idItem: map['idItem'],
       valor: map['valor'],
+      idFornecedor: map['idFornecedor'],
+      dataSubmissao: DateTime.parse(map['dataSubmissao']),
     );
   }
 }

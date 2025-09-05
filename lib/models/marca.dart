@@ -1,24 +1,24 @@
 class Marca {
-  final int? id_marca;
+  final int? idMarca;
   // O campo 'fornecedor' será um int representando o id_fornecedor
-  final int id_fornecedor;
+  final int idFornecedor;
 
   Marca({
-    this.id_marca,
-    required this.id_fornecedor,
+    this.idMarca,
+    required this.idFornecedor,
   });
 
   Map<String, dynamic> toMap() {
     return {
-      'id_marca': id_marca,
-      'id_fornecedor': id_fornecedor,
+      'id_marca': idMarca,
+      'id_fornecedor': idFornecedor,
     };
   }
 
   factory Marca.fromMap(Map<String, dynamic> map) {
     return Marca(
-      id_marca: map['id_marca'],
-      id_fornecedor: map['id_fornecedor'],
+      idMarca: map['id_marca'],
+      idFornecedor: map['id_fornecedor'],
     );
   }
 }

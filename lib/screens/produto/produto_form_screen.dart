@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../models/produto.dart';
-import '../../api/produto_service.dart';
+import '../../services/impl/produto_service.dart';
 
 class ProdutoFormScreen extends StatefulWidget {
   final Produto? produto;
@@ -26,7 +26,7 @@ class _ProdutoFormScreenState extends State<ProdutoFormScreen> {
     super.initState();
     if (_isEditing) {
       _descricaoController.text = widget.produto!.descricao;
-      _idMarcaController.text = widget.produto!.id_marca.toString();
+      _idMarcaController.text = widget.produto!.idMarca.toString();
     }
   }
 
@@ -42,9 +42,9 @@ class _ProdutoFormScreenState extends State<ProdutoFormScreen> {
       setState(() => _isLoading = true);
 
       final produto = Produto(
-        id_produto: widget.produto?.id_produto,
+        idProduto: widget.produto?.idProduto,
         descricao: _descricaoController.text,
-        id_marca: int.parse(_idMarcaController.text),
+        idMarca: int.parse(_idMarcaController.text),
       );
 
       try {

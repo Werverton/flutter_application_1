@@ -1,8 +1,10 @@
-import '../models/fornecedor.dart';
+import 'package:flutter_application_1/services/crud_service.dart';
+
+import '../../models/fornecedor.dart';
 
 /// Um serviço singleton para gerenciar os dados de fornecedores em memória.
 /// Simula um banco de dados para fins de desenvolvimento.
-class FornecedorService {
+class FornecedorService implements CrudService<Fornecedor> {
   // Instância singleton
   static final FornecedorService _instance = FornecedorService._internal();
 
@@ -19,14 +21,16 @@ class FornecedorService {
   int _nextId = 1;
 
   /// Retorna uma cópia da lista de todos os fornecedores.
+  @override
   Future<List<Fornecedor>> getAll() async {
     // Simula uma pequena latência de rede
     await Future.delayed(const Duration(milliseconds: 300));
-    _fornecedores.sort((a, b) => a.nome_social.compareTo(b.nome_social));
+    _fornecedores.sort((a, b) => a.nomeSocial.compareTo(b.nomeSocial));
     return List.from(_fornecedores);
   }
 
   /// Adiciona um novo fornecedor ou atualiza um existente.
+  @override
   Future<void> save(Fornecedor fornecedor) async {
     await Future.delayed(const Duration(milliseconds: 200));
     if (fornecedor.idFornecedor == null) {
@@ -34,7 +38,7 @@ class FornecedorService {
       final novoFornecedor = Fornecedor(
         idFornecedor: _nextId++,
         cnpj: fornecedor.cnpj,
-        nome_social: fornecedor.nome_social,
+        nomeSocial: fornecedor.nomeSocial,
       );
       _fornecedores.add(novoFornecedor);
     } else {
@@ -47,6 +51,7 @@ class FornecedorService {
   }
 
   /// Deleta um fornecedor pelo ID.
+  @override
   Future<void> delete(int id) async {
     await Future.delayed(const Duration(milliseconds: 200));
     _fornecedores.removeWhere((f) => f.idFornecedor == id);

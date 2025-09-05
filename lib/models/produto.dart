@@ -1,30 +1,30 @@
 class Produto {
-  final int? id_produto;
+  final int? idProduto;
   final String descricao;
   // Por enquanto, id_marca será um int. Futuramente, poderá ser um objeto Marca.
-  final int id_marca;
+  final int idMarca;
 
   Produto({
-    this.id_produto,
+    this.idProduto,
     required this.descricao,
-    required this.id_marca,
+    required this.idMarca,
   });
 
   /// Converte um objeto Produto em um Map.
   Map<String, dynamic> toMap() {
     return {
-      'id_produto': id_produto,
+      'id_produto': idProduto,
       'descricao': descricao,
-      'id_marca': id_marca,
+      'id_marca': idMarca,
     };
   }
 
   /// Cria um objeto Produto a partir de um Map.
   factory Produto.fromMap(Map<String, dynamic> map) {
     return Produto(
-      id_produto: map['id_produto'],
+      idProduto: map['id_produto'],
       descricao: map['descricao'],
-      id_marca: map['id_marca'],
+      idMarca: map['id_marca'],
     );
   }
 }
